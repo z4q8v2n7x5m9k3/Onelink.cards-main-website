@@ -96,12 +96,15 @@ export function HeroSection() {
           </HeroEntrance>
           <HeroEntrance delay={0.29} x={-20} y={10} className="order-5 min-w-0 w-full sm:order-none">
           <div className="mt-6 grid w-full grid-cols-1 gap-2.5 sm:hidden">
-            <a href={whatsappHref} target="_blank" rel="noreferrer" className="ol-btn ol-btn-primary w-full !justify-between !pl-1.5 !pr-5 text-[15px]">
-              <span className="flex items-center gap-2.5"><span className="ol-btn-ic"><Icon name="whatsapp" className="h-[18px] w-[18px]" /></span>Get Your OneLink</span>
-              <span aria-hidden className="text-[17px]">→</span>
+            <a href={whatsappHref} target="_blank" rel="noreferrer" className="ol-btn ol-btn-primary group w-full !justify-start !pl-1.5 !pr-1.5 text-[15px]">
+              <span className="ol-btn-ic"><Icon name="whatsapp" className="h-[18px] w-[18px]" /></span>
+              <span className="flex-1 text-left">Get Your OneLink</span>
+              <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-active:translate-x-0.5">→</span>
             </a>
-            <a href={whatsappHref} target="_blank" rel="noreferrer" className="ol-btn ol-btn-outline w-full text-[15px]">
-              See OneLink in Action
+            <a href={whatsappHref} target="_blank" rel="noreferrer" className="ol-btn ol-btn-outline group w-full !justify-start !pl-1.5 !pr-1.5 text-[15px]">
+              <span className="ol-btn-ic"><svg className="ml-0.5 h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.2 2.1a.8.8 0 0 0-1.2.7Z" /></svg></span>
+              <span className="flex-1 text-left">See OneLink in Action</span>
+              <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full bg-[#eef3f9] text-[#0b2a55]">→</span>
             </a>
             <div className="mt-4 w-full border-t border-[#d8e2ea] pt-5">
               <p className="text-left text-[12px] font-extrabold leading-5 text-[#435267]">

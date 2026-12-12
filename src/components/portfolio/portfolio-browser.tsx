@@ -9,7 +9,7 @@ import { PortfolioCard } from "@/components/portfolio/portfolio-card";
 import { Reveal } from "@/components/ui/reveal";
 import { Icon } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import type { IconName } from "@/content/site";
+import { siteConfig, type IconName } from "@/content/site";
 
 type CategoryFilter = {
   id: string;
@@ -75,8 +75,8 @@ export function PortfolioCategoryPicker() {
   const orderedFilters = [...categoryFilters.filter((filter) => filter.id !== "all"), categoryFilters[0]];
 
   return (
-    <div className="mt-2.5 border-t border-white/15 pt-2.5 lg:w-[820px]">
-      <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
+    <div className="mt-5 border-t border-white/15 pt-5 lg:w-[740px]">
+      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         {orderedFilters.map((filter) => (
           <CategoryBadge key={filter.id} filter={filter} active={activeFilter === filter.id} />
         ))}
@@ -84,7 +84,7 @@ export function PortfolioCategoryPicker() {
       </div>
       <a
         href="#portfolio-browser"
-        className="mx-auto mt-3 flex w-fit flex-col items-center gap-0.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white/80 transition hover:text-white sm:text-[11px] lg:hidden"
+        className="mx-auto mt-5 flex w-fit flex-col items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70 transition hover:text-white lg:hidden"
       >
         <span>Scroll down to view</span>
         <span aria-hidden="true" className="text-base leading-none motion-safe:animate-bounce">↓</span>
@@ -95,11 +95,11 @@ export function PortfolioCategoryPicker() {
 
 function MakeOneLinkBadge() {
   return (
-    <Link href="/#contact" className="inline-flex min-h-10 w-full items-center justify-start gap-2 rounded-[12px] border border-[#8fd0f2] bg-[linear-gradient(135deg,#fafdff_0%,#dff3ff_100%)] px-2.5 py-1.5 text-left text-[13px] font-extrabold tracking-[-0.01em] text-[#075b9b] shadow-[0_10px_22px_-16px_rgba(0,76,137,0.5)] transition hover:-translate-y-0.5 hover:border-[#40aae2] sm:text-[14px] lg:rounded-[13px] lg:text-[15px] lg:font-black">
-      <span className="relative inline-flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-[#bde3f8]">
+    <Link href="/#contact" className="inline-flex min-h-11 w-full items-center gap-2 rounded-full bg-[linear-gradient(135deg,#00A9FF,#1E78FF)] py-1 pl-1 pr-3 text-[13px] font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_24px_-14px_rgba(0,169,255,0.9)] transition duration-300 hover:brightness-110 sm:text-[14px]">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white">
         <Image src="/onelink-logomark.png" alt="" width={14} height={19} className="h-4 w-auto" />
       </span>
-      <span className="min-w-0 leading-[1.1]">Make Your OneLink</span>
+      <span className="min-w-0 leading-[1.15]">Make Your OneLink</span>
     </Link>
   );
 }
@@ -109,18 +109,19 @@ function CategoryBadge({ filter, active }: { filter: CategoryFilter; active: boo
   return (
     <Link
       href={filter.id === "all" ? "/portfolio" : `/portfolio?category=${filter.id}`}
+      scroll={false}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "inline-flex min-h-10 w-full items-center justify-start gap-2 rounded-[12px] border px-2.5 py-1.5 text-left text-[13px] font-extrabold tracking-[-0.01em] transition sm:text-[14px] lg:rounded-[13px] lg:text-[15px] lg:font-black",
+        "inline-flex min-h-11 w-full min-w-0 items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-[13px] font-semibold tracking-[-0.01em] transition duration-300 sm:text-[14px]",
         active
-          ? "border-[#48b8f5] bg-[linear-gradient(135deg,#0753a2_0%,#087dd1_100%)] text-white shadow-[0_12px_28px_-15px_rgba(0,35,90,0.85)]"
-          : "border-[#73c6f5] bg-[linear-gradient(135deg,#ffffff_0%,#f0f9ff_58%,#e4f4ff_100%)] text-[#173f64] shadow-[0_8px_20px_-16px_rgba(0,76,137,0.45)] hover:-translate-y-0.5 hover:border-[#299ee4] hover:bg-[#f4fbff]",
+          ? "border-white bg-white text-[#0b1b2e] shadow-[0_10px_24px_-14px_rgba(0,0,0,0.6)]"
+          : "border-white/15 bg-white/[0.08] text-white hover:border-white/30 hover:bg-white/[0.14]",
       )}
     >
-      <span className={cn("relative inline-flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1", active ? "bg-white/18 text-white ring-white/35" : "bg-[#e8f5ff] text-[#087bd0] ring-[#c7e7fb]")}>
-        {previewImage ? <Image src={previewImage} alt="" fill sizes="28px" className="object-cover object-top" aria-hidden="true" /> : <Icon name={filter.icon} className="h-4 w-4" />}
+      <span className={cn("relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full", active ? "bg-[#eef3f9] text-[#1E78FF]" : "bg-white/10 text-white")}>
+        {previewImage ? <Image src={previewImage} alt="" fill sizes="36px" className="object-cover object-top" aria-hidden="true" /> : <Icon name={filter.icon} className="h-4 w-4" />}
       </span>
-      <span className="min-w-0 flex-1 whitespace-normal break-words leading-[1.25]">{filter.label}</span>
+      <span className="min-w-0 leading-[1.15]">{filter.label}</span>
     </Link>
   );
 }
@@ -150,7 +151,7 @@ export function PortfolioBrowser({ items }: { items: PortfolioItem[] }) {
   return (
     <>
       {visibleItems.length > 0 ? (
-        <div id="portfolio-browser" className="mt-5 scroll-mt-28 grid gap-5 md:grid-cols-2 lg:mt-6 lg:grid-cols-3 lg:gap-6">
+        <div id="portfolio-browser" className="mt-6 scroll-mt-28 grid gap-5 md:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-6">
           {visibleItems.map((item, index) => (
             <Reveal key={`${activeFilter}-${item.id}`} delay={index * 0.025} alwaysShow>
               <PortfolioCard item={item} />
@@ -168,14 +169,14 @@ export function PortfolioBrowser({ items }: { items: PortfolioItem[] }) {
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href="tel:+919876543210"
+                  href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#111827] px-6 text-sm font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                   Call Now
                 </a>
                 <a
-                  href="https://wa.me/919876543210"
+                  href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md"

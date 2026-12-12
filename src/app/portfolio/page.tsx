@@ -19,7 +19,7 @@ export default function PortfolioPage() {
       <main className="page-shell relative">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-24 sm:px-6 sm:pt-28 lg:px-8 lg:pb-28 lg:pt-32">
           <Reveal>
-            <section className="relative isolate overflow-hidden rounded-[24px] border border-[#0b5caa]/20 bg-[linear-gradient(135deg,#062446_0%,#063b78_52%,#0878d6_100%)] px-5 py-5 shadow-[0_26px_64px_-40px_rgba(0,69,145,0.58)] sm:px-8 sm:py-6 lg:px-9 lg:py-6">
+            <section className="relative isolate overflow-hidden rounded-[24px] border border-[#0b5caa]/20 bg-[radial-gradient(ellipse_70%_90%_at_80%_0%,rgba(70,140,255,0.45),transparent_70%),linear-gradient(160deg,#0b1d55_0%,#081540_55%,#050c24_100%)] px-5 py-7 shadow-[0_26px_64px_-40px_rgba(0,69,145,0.58)] sm:px-8 sm:py-8 lg:px-10 lg:py-9">
               <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#48c7ff]/40 blur-3xl motion-safe:animate-pulse" />
               <div className="pointer-events-none absolute -bottom-24 left-[24%] h-56 w-72 rounded-full bg-[#0077ff]/35 blur-3xl motion-safe:animate-pulse" />
               <Image

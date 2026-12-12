@@ -34,21 +34,24 @@ export function DemoShowcaseSection() {
                 <span className="block bg-[linear-gradient(95deg,#00A9FF_0%,#1E78FF_55%,#3B5BFF_100%)] bg-clip-text pb-1 text-transparent">Designed around every brand.</span>
               </h2>
             </div>
-            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:justify-end [&::-webkit-scrollbar]:hidden">
+            <div className="w-full lg:w-auto">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:justify-end">
               {portfolioCategories.map((category) => (
                 <Link
                   key={category.id}
                   href={`/portfolio?category=${category.id}`}
-                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#d3e4f3] bg-white py-1 pl-1 pr-4 text-[13px] font-semibold text-[#17344f] transition duration-300 hover:border-[#0b1b2e] hover:text-[#0b1b2e]"
+                  className="inline-flex h-11 min-w-0 items-center gap-2 rounded-full border border-[#dfe8f2] bg-white py-1 pl-1 pr-4 text-[13.5px] font-semibold text-[#24384d] transition duration-300 hover:border-[#0b1b2e]/40 hover:text-[#0b1b2e] sm:h-10 sm:text-[13px]"
                 >
                   {previewImage(category.previewId) ? (
                     <span className="relative h-8 w-8 overflow-hidden rounded-full ring-1 ring-black/5">
                       <Image src={previewImage(category.previewId)!} alt="" fill sizes="32px" className="object-cover object-top" aria-hidden />
                     </span>
                   ) : null}
-                  {category.label}
+                  <span className="truncate">{category.label}</span>
                 </Link>
               ))}
+            </div>
+            <ViewAllLink className="mt-3 w-full justify-between sm:hidden" />
             </div>
           </div>
         </Reveal>
@@ -61,15 +64,21 @@ export function DemoShowcaseSection() {
           ))}
         </div>
 
-        <Reveal delay={0.12} y={10}>
-          <div className="mt-8 flex items-center justify-start sm:mt-10">
-            <Link href="/portfolio" className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#0b1b2e] pl-5 pr-1.5 text-[14px] font-semibold tracking-[-0.01em] text-white transition duration-300 hover:bg-[#13294a]">
-              View all {portfolioItems.length} projects
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10"><Icon name="chevron-right" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" /></span>
-            </Link>
+        <Reveal delay={0.12} y={10} className="hidden sm:block">
+          <div className="mt-10 flex items-center justify-start">
+            <ViewAllLink />
           </div>
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function ViewAllLink({ className = "" }: { className?: string }) {
+  return (
+    <Link href="/portfolio" className={`group inline-flex h-12 items-center gap-3 rounded-full bg-[#0b1b2e] pl-5 pr-1.5 text-[14px] font-semibold tracking-[-0.01em] text-white transition duration-300 hover:bg-[#13294a] ${className}`}>
+      View all {portfolioItems.length} projects
+      <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10"><Icon name="chevron-right" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" /></span>
+    </Link>
   );
 }
