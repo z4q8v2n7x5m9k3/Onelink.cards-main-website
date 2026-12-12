@@ -10,7 +10,6 @@ type BuyButtonProps = {
   className?: string;
   variant?: "primary" | "secondary" | "white";
   withArrow?: boolean;
-  isDiwali?: boolean;
 };
 
 export function BuyButton({
@@ -20,7 +19,6 @@ export function BuyButton({
   className,
   variant = "primary",
   withArrow = false,
-  isDiwali = false,
 }: BuyButtonProps) {
   function handleBookingStart() {
     const plan = getPlanById(planId);
@@ -28,23 +26,17 @@ export function BuyButton({
     const resolvedPlan = getPlanById(resolvedPlanId);
     const duration = resolvedPlan?.maintenanceOptions.find((option) => option.id === maintenanceId)
       ?? resolvedPlan?.maintenanceOptions[1];
-    const setupFee = isDiwali && resolvedPlan?.diwaliSetupAmount
-      ? resolvedPlan.diwaliSetupAmount
-      : resolvedPlan?.setupAmount ?? 0;
+    const setupFee = resolvedPlan?.setupAmount ?? 0;
     const careFee = duration?.price ?? 0;
     const totalBeforeGst = setupFee + careFee;
     const gstAmount = Math.round(totalBeforeGst * 0.18);
     const totalWithGst = totalBeforeGst + gstAmount;
-    const savings = isDiwali && resolvedPlan?.diwaliSavings
-      ? ` (Diwali Special — Save ₹${resolvedPlan.diwaliSavings.toLocaleString("en-IN")})`
-      : "";
     const message = [
       "Hello OneLink, I want to buy a plan.",
-      `Plan: ${resolvedPlan?.name ?? resolvedPlanId}${isDiwali ? " (Diwali Special Offer)" : ""}`,
+      `Plan: ${resolvedPlan?.name ?? resolvedPlanId}`,
       duration ? `Platform Care: ${duration.label} (₹${careFee.toLocaleString("en-IN")} + GST)` : null,
-      resolvedPlan ? `One-Time Development: ₹${setupFee.toLocaleString("en-IN")} + GST${savings}` : null,
+      resolvedPlan ? `One-Time Development: ₹${setupFee.toLocaleString("en-IN")} + GST` : null,
       `Total Package: ₹${totalBeforeGst.toLocaleString("en-IN")} + 18% GST (₹${totalWithGst.toLocaleString("en-IN")} incl. GST)`,
-      isDiwali ? "Bonus: Complimentary Custom QR Counter-Card Design Included (Digital Artwork)" : null,
     ]
       .filter(Boolean)
       .join("\n");

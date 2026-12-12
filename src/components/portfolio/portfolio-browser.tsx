@@ -150,7 +150,7 @@ export function PortfolioBrowser({ items }: { items: PortfolioItem[] }) {
   return (
     <>
       {visibleItems.length > 0 ? (
-        <div id="portfolio-browser" className="mt-5 scroll-mt-28 grid gap-x-5 gap-y-10 md:grid-cols-2 lg:mt-6 lg:grid-cols-3 xl:gap-x-7">
+        <div id="portfolio-browser" className="mt-5 scroll-mt-28 grid gap-5 md:grid-cols-2 lg:mt-6 lg:grid-cols-3 lg:gap-6">
           {visibleItems.map((item, index) => (
             <Reveal key={`${activeFilter}-${item.id}`} delay={index * 0.025} alwaysShow>
               <PortfolioCard item={item} />

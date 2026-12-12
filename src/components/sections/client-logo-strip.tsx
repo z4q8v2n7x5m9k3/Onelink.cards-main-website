@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionBadge } from "@/components/ui/section-badge";
 import burgerBazaarMockup from "../../../onelink_mockups/hero-burger-bazaar.png";
 import vastukarMockup from "../../../onelink_mockups/hero-vastukar.png";
+import { PixelField } from "@/components/ui/pixel-field";
 
 const trustStats = [
   { value: 24, suffix: "+", label: "OneLinks made" },
@@ -45,6 +46,9 @@ export function ClientLogoStrip() {
 
   return (
     <section ref={sectionRef} className="relative overflow-x-clip overflow-y-visible bg-transparent px-4 pb-8 pt-5 sm:px-6 sm:pb-10 sm:pt-8 lg:px-8 lg:pb-12 lg:pt-10" aria-labelledby="client-trust-title">
+      <div className="pointer-events-none absolute inset-0 -z-0 overflow-hidden" aria-hidden>
+        <PixelField cols={30} rows={8} density={0.12} className="ol-pixels-light gap-[4px] [mask-image:radial-gradient(ellipse_55%_70%_at_50%_45%,black_10%,transparent_75%)]" />
+      </div>
       <div ref={leftMockupRef} className="pointer-events-none absolute -left-[104px] top-10 z-[1] hidden w-[205px] origin-center opacity-[0.38] will-change-transform lg:block">
         <Image src={burgerBazaarMockup} alt="" className="h-auto w-full object-contain drop-shadow-[0_26px_48px_rgba(5,48,83,0.2)]" sizes="205px" aria-hidden="true" />
       </div>

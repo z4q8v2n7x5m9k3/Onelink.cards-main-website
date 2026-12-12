@@ -514,9 +514,6 @@ function PlanSelectRow({ plan, selected, onSelect }: { plan: Plan; selected: boo
         </p>
       </div>
       <div className="shrink-0 text-right">
-        {plan.originalAmount ? (
-          <p className="text-[11px] font-bold text-slate-300 line-through">{formatCurrency(plan.originalAmount)}</p>
-        ) : null}
         <p className="text-[16px] font-black tabular-nums text-slate-900 sm:text-[17px]">{formatCurrency(yearOneExcl)}</p>
         <p className="text-[10px] font-semibold text-slate-400 tabular-nums">
           + GST extra

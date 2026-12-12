@@ -1,42 +1,76 @@
-import { trustHighlights } from "@/content/site";
+import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionBadge } from "@/components/ui/section-badge";
-import Link from "next/link";
+import { PixelField } from "@/components/ui/pixel-field";
+import { siteConfig } from "@/content/site";
 
-const trustIcons = ["shield", "phone", "user", "bolt", "spark", "check"] as const;
+const pillars = [
+  { icon: "shield", title: "Secure Infrastructure", description: "Reliable hosting, SSL and platform stability for your live OneLink.", tag: "SSL + hosting included" },
+  { icon: "phone", title: "Mobile-First by Default", description: "Designed around how customers actually browse, tap and act.", tag: "Built for one-thumb use" },
+  { icon: "bolt", title: "Fast Content Updates", description: "Keep prices, timings and menus current with your selected plan.", tag: "Updates on your plan" },
+  { icon: "spark", title: "Brand-Led Design", description: "Customised around your identity, colours and customer flow.", tag: "Your colours, your style" },
+] as const;
 
 export function TrustSection() {
+  const whatsappHref = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent("Hello OneLink, I want to talk to your team.")}`;
+
   return (
     <section className="section-shell relative overflow-hidden bg-transparent px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <Reveal y={12}>
-          <div className="mx-auto max-w-3xl text-center">
-            <SectionBadge label="Why businesses trust OneLink" />
-            <h2 className="font-display mx-auto mt-4 text-[32px] font-bold leading-[1.08] text-[#111827] sm:text-[40px] lg:whitespace-nowrap lg:text-[46px]">Built for real business, every day.</h2>
-            <p className="mx-auto mt-4 max-w-[58ch] text-[14px] font-medium leading-[1.7] text-[#7d8794] sm:text-[16px]">Reliable infrastructure, practical support and a flexible experience built around how modern businesses actually work.</p>
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <SectionBadge label="Why businesses trust OneLink" />
+              <h2 className="font-display mt-5 text-[30px] font-bold leading-[1.08] tracking-[-0.05em] text-[#0b1b2e] sm:text-[40px] lg:text-[46px]">
+                Built for real business,
+                <span className="block bg-[linear-gradient(95deg,#00A9FF_0%,#1E78FF_55%,#3B5BFF_100%)] bg-clip-text pb-1 text-transparent">every single day.</span>
+              </h2>
+              <p className="mt-4 max-w-[54ch] text-[14px] font-medium leading-[1.7] text-[#64748b] sm:text-[16px]">Reliable infrastructure, real people and a clear process, so your OneLink keeps working while you run the business.</p>
+            </div>
+            <Link href="/#contact" className="group ol-btn ol-btn-primary w-full shrink-0 sm:w-fit">Build Your OneLink <span aria-hidden className="ol-btn-ic end">→</span></Link>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {trustHighlights.map((signal, index) => (
-            <Reveal key={signal.title} delay={index * 0.05} y={12}>
-              <article className="group relative flex h-full min-h-[196px] flex-col items-start overflow-hidden rounded-[24px] border border-[#dce8f0] bg-[linear-gradient(145deg,rgba(255,255,255,0.96),rgba(244,250,255,0.9))] p-6 text-left shadow-[0_22px_54px_-42px_rgba(15,68,105,0.32)] transition duration-300 hover:-translate-y-1 hover:border-[#9fd1ed] hover:shadow-[0_30px_64px_-42px_rgba(15,68,105,0.44)] sm:p-7">
-                <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#0077FF,#00A9FF)] opacity-0 transition group-hover:opacity-100" />
-                <span className="grid h-11 w-11 place-items-center rounded-[13px] bg-[linear-gradient(145deg,#e7f6ff,#ffffff)] text-[#008fd9] ring-1 ring-[#c9e7f7] transition group-hover:bg-[linear-gradient(145deg,#0077FF,#00A9FF)] group-hover:text-white group-hover:ring-transparent">
-                  <Icon name={trustIcons[index] ?? "check"} className="h-[18px] w-[18px]" />
-                </span>
-                <h3 className="font-display mt-5 text-[19px] font-bold leading-tight text-[#111827]">{signal.title}</h3>
-                <p className="mt-2.5 max-w-[42ch] text-[14px] font-medium leading-[1.65] text-[#66778a]">{signal.description}</p>
-              </article>
-            </Reveal>
-          ))}
+        <div className="mt-10 grid gap-4 lg:mt-12 lg:grid-cols-[0.9fr_2fr] lg:gap-5">
+          <Reveal y={14} className="h-full">
+            <article className="ol-surface-dark flex h-full min-h-[360px] flex-col overflow-hidden rounded-[24px] p-7 shadow-[0_34px_80px_-44px_rgba(10,40,120,0.75)] sm:p-8">
+              <PixelField cols={14} rows={14} density={0.2} className="-z-0" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(180deg,transparent,rgba(5,12,36,0.85))]" aria-hidden />
+              <span className="relative inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[11px] font-semibold text-[#cfe6ff]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#3ee07d] shadow-[0_0_8px_#3ee07d]" /> Human support
+              </span>
+              <h3 className="font-display relative mt-5 max-w-[13ch] text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[30px]">Real people, not a ticket queue.</h3>
+              <p className="relative mt-3 max-w-[26ch] text-[14px] font-medium leading-[1.65] text-white/65">Talk to our team on WhatsApp for setup, launch and eligible updates.</p>
+              <a href={whatsappHref} target="_blank" rel="noreferrer" className="ol-btn ol-btn-light relative mt-8 w-fit lg:mt-auto">
+                <span className="ol-btn-ic !bg-[#25D366]"><Icon name="whatsapp" className="h-[18px] w-[18px]" /></span> Chat with us
+              </a>
+            </article>
+          </Reveal>
+
+          <Reveal y={14} delay={0.06} className="h-full">
+            <div className="grid h-full overflow-hidden rounded-[24px] border border-[#dbe8f3] bg-white shadow-[0_24px_60px_-48px_rgba(8,60,120,0.5)] sm:grid-cols-2">
+              {pillars.map((pillar, index) => (
+                <article
+                  key={pillar.title}
+                  className={`group relative flex flex-col p-6 transition-colors duration-300 hover:bg-[#f7fbff] sm:p-8 ${index > 0 ? "border-t border-[#e6eef6]" : ""} ${index === 1 ? "sm:border-t-0" : ""} ${index % 2 === 1 ? "sm:border-l" : ""}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="ol-icon-tile transition-transform duration-300 group-hover:-translate-y-0.5">
+                      <Icon name={pillar.icon} className="h-[19px] w-[19px]" />
+                    </span>
+                    <span className="text-[12px] font-semibold tabular-nums text-[#a9bccd]">0{index + 1}</span>
+                  </div>
+                  <h3 className="font-display mt-6 text-[18px] font-bold leading-tight tracking-[-0.03em] text-[#0b1b2e]">{pillar.title}</h3>
+                  <p className="mt-2 text-[14px] font-medium leading-[1.65] text-[#64748b]">{pillar.description}</p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0a6fd6]">
+                    <Icon name="check" className="h-3.5 w-3.5" /> {pillar.tag}
+                  </span>
+                </article>
+              ))}
+            </div>
+          </Reveal>
         </div>
-        <Reveal delay={0.18} y={10}>
-          <div className="mt-8 flex justify-center">
-            <Link href="/#contact" className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-[#b9daed] bg-white/80 px-7 text-[14px] font-extrabold text-[#0875b8] shadow-[0_16px_34px_-24px_rgba(0,91,150,0.46)] backdrop-blur transition hover:-translate-y-0.5 hover:border-[#63b8e5] hover:bg-white">Build Your OneLink <span aria-hidden>↗</span></Link>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

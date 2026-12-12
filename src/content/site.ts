@@ -56,12 +56,9 @@ export type Plan = {
   highlight?: boolean;
   ctaLabel: string;
   setupAmount: number;
-  diwaliSetupAmount?: number;
-  diwaliSavings?: number;
   hostingAmount: number;
   orderAmount: number;
   orderMode: "setup" | "full";
-  originalAmount?: number;
   monthlyEquivalent: number;
   maintenanceOptions: MaintenanceOption[];
   savingsText?: string;
@@ -172,7 +169,7 @@ export const navItems: NavItem[] = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "Pricing", href: "/pricing" },
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "Support", href: "/#faqs" },
+  { label: "Support", href: "/support" },
 ];
 
 export const heroTrustBadges = [
@@ -500,8 +497,6 @@ export const pricingPlans: Plan[] = [
     badge: "Easy Start",
     ctaLabel: "Get Essential",
     setupAmount: 5999,
-    diwaliSetupAmount: 4999,
-    diwaliSavings: 1000,
     hostingAmount: 4499,
     orderAmount: 10498,
     monthlyEquivalent: 750,
@@ -530,8 +525,6 @@ export const pricingPlans: Plan[] = [
     highlight: true,
     ctaLabel: "Get Signature",
     setupAmount: 9999,
-    diwaliSetupAmount: 7999,
-    diwaliSavings: 2000,
     hostingAmount: 6999,
     orderAmount: 16998,
     monthlyEquivalent: 1167,
@@ -561,8 +554,6 @@ export const pricingPlans: Plan[] = [
     badge: "Complete Software",
     ctaLabel: "Get Elite",
     setupAmount: 16999,
-    diwaliSetupAmount: 13999,
-    diwaliSavings: 3000,
     hostingAmount: 11499,
     orderAmount: 28498,
     monthlyEquivalent: 1917,
@@ -595,7 +586,6 @@ export const pricingPlans: Plan[] = [
     setupAmount: 18999,
     hostingAmount: 0,
     orderAmount: 18999,
-    originalAmount: 24999,
     monthlyEquivalent: 0,
     maintenanceOptions: [
       { id: "3-month", label: "3 Months", price: 0 },

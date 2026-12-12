@@ -3,7 +3,6 @@ import { ClientLogoStrip } from "@/components/sections/client-logo-strip";
 import { DemoShowcaseSection } from "@/components/sections/demo-showcase-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { PricingSection } from "@/components/sections/pricing-section";
-import { QrExperienceSection } from "@/components/sections/qr-experience-section";
 import { ActionStrip } from "@/components/sections/action-strip";
 
 const structuredData = [
@@ -80,9 +79,6 @@ const structuredData = [
 const AfterBookingSection = dynamic(() =>
   import("@/components/sections/after-booking-section").then((m) => ({ default: m.AfterBookingSection })),
 );
-const ContactSection = dynamic(() =>
-  import("@/components/sections/contact-section").then((m) => ({ default: m.ContactSection })),
-);
 const FaqSection = dynamic(() =>
   import("@/components/sections/faq-section").then((m) => ({ default: m.FaqSection })),
 );
@@ -106,12 +102,12 @@ export default function Home() {
           <ActionStrip />
           <ClientLogoStrip />
           <DemoShowcaseSection />
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-hidden><div className="ol-divider" /></div>
           <PricingSection />
           <AfterBookingSection />
-          <QrExperienceSection />
           <TrustSection />
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-hidden><div className="ol-divider" /></div>
           <FaqSection />
-          <ContactSection />
         </main>
       </div>
     </>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
+import { planCompareRows } from "@/content/plan-compare";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Compare OneLink Plans",
@@ -8,22 +9,7 @@ export const metadata: Metadata = createPageMetadata({
   path: "/pricing/compare",
 });
 
-const rows = [
-  ["Premium Custom OneLink", "✓", "✓", "✓"],
-  ["Gallery, Menu, Services & Products", "✓", "✓", "✓"],
-  ["Call, WhatsApp, Location, Reviews & Payments", "✓", "✓", "✓"],
-  ["Digital QR Code", "✓", "✓", "✓"],
-  ["Content Management", "3 Managed Updates / Month", "Self-Manage via Admin", "Self-Manage via Admin"],
-  ["Bookings, Orders & Enquiries", "—", "Manual / WhatsApp Based", "Automated"],
-  ["Customer Lead Capture", "—", "✓", "✓"],
-  ["Live Availability & Slot Management", "—", "—", "✓"],
-  ["Auto Confirmations & Reminders", "—", "—", "✓"],
-  ["Customer Database & Advanced Analytics", "—", "—", "✓"],
-  ["100 Personalized QR Visiting Cards", "—", "✓", "✓"],
-  ["QR Sticker Design Pack", "—", "✓", "✓"],
-  ["QuickBill", "Available separately", "Available separately", "Included"],
-  ["Setup, Onboarding & Testing", "✓", "✓", "✓"],
-] as const;
+const rows = planCompareRows;
 
 const positioning = [
   ["Essential", "Show", "For businesses that want to show everything in one place."],

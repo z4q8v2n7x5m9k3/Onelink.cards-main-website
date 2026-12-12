@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
-import { ActionLink } from "@/components/ui/action-link";
 import { SectionBadge } from "@/components/ui/section-badge";
 import { Icon } from "@/components/icons";
 import { siteConfig } from "@/content/site";
@@ -15,25 +14,25 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-7xl">
         <Reveal x={-22} y={16}>
-          <div className="relative overflow-hidden rounded-[30px] border border-white/12 bg-[linear-gradient(135deg,#03182e_0%,#006eb2_55%,#00A9FF_100%)] px-6 py-8 shadow-[0_34px_84px_-46px_rgba(0,113,188,0.64)] sm:px-10 sm:py-9 lg:px-14 lg:py-10">
-            <div className="pointer-events-none absolute -left-16 -top-20 h-52 w-52 rounded-full bg-[#00A9FF]/18 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -right-12 h-56 w-56 rounded-full bg-[#00A9FF]/18 blur-3xl" />
-            <Image src="/onelink-logomark.png" alt="" width={3492} height={4652} className="pointer-events-none absolute -bottom-20 -right-4 h-[250px] w-auto rotate-[-8deg] object-contain opacity-[0.045] sm:right-8 sm:h-[320px]" aria-hidden="true" />
-            <div className="relative grid gap-7 text-center lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:text-left">
+          <div className="relative overflow-hidden rounded-[28px] border border-[#d6e7f4] bg-[linear-gradient(135deg,#ffffff_0%,#f2f9ff_55%,#e3f2ff_100%)] px-6 py-9 shadow-[0_30px_70px_-50px_rgba(8,60,120,0.55)] sm:px-10 sm:py-10 lg:px-14 lg:py-12">
+            <div className="ol-bars absolute inset-y-0 right-0 w-[55%] [mask-image:linear-gradient(270deg,black,transparent)]" />
+            <div className="pointer-events-none absolute -bottom-24 -right-12 h-64 w-64 rounded-full bg-[#00A9FF]/15 blur-3xl" />
+            <Image src="/onelink-logomark.png" alt="" width={3492} height={4652} className="pointer-events-none absolute -bottom-20 -right-4 h-[250px] w-auto rotate-[-8deg] object-contain opacity-[0.06] sm:right-8 sm:h-[320px]" aria-hidden="true" />
+            <div className="relative grid gap-7 text-left lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
               <div>
-                <SectionBadge label="Ready to Launch" className="!border-white !bg-white !text-[#087cbc] shadow-[0_14px_30px_-20px_rgba(0,0,0,0.55)]" />
-                <h2 className="font-display mt-4 max-w-2xl text-[32px] font-bold leading-[1.08] text-white sm:text-[40px] lg:text-[46px]">Ready to launch your OneLink?</h2>
-                <p className="mt-4 max-w-2xl text-[14px] font-medium leading-[1.7] text-white/72 sm:text-[16px]">Bring your business into one professionally designed page and give customers a faster way to call, book, order, pay or visit.</p>
+                <SectionBadge label="Ready to Launch" />
+                <h2 className="font-display mt-5 max-w-2xl text-[30px] font-bold leading-[1.08] tracking-[-0.05em] text-[#0b1b2e] sm:text-[40px] lg:text-[46px]">Ready to launch <span className="bg-[linear-gradient(95deg,#00A9FF_0%,#1E78FF_55%,#3B5BFF_100%)] bg-clip-text text-transparent">your OneLink?</span></h2>
+                <p className="mt-4 max-w-2xl text-[14px] font-medium leading-[1.7] text-[#5d6f82] sm:text-[16px]">Bring your business into one professionally designed page and give customers a faster way to call, book, order, pay or visit.</p>
               </div>
-              <div className="flex flex-col justify-center gap-3 sm:flex-row lg:flex-col lg:justify-end">
-                <ActionLink href={whatsappHref} variant="blue" className="h-12 min-w-[210px] rounded-full bg-white px-6 text-[14px] font-bold !text-[#075a91] shadow-[0_18px_34px_-20px_rgba(0,0,0,0.48)] hover:!bg-[#f4fbff]">
-                  <Icon name="whatsapp" className="h-4.5 w-4.5 text-[#25D366]" />
+              <div className="flex flex-col justify-start gap-3 sm:flex-row lg:flex-col lg:justify-end">
+                <a href={whatsappHref} target="_blank" rel="noreferrer" className="ol-btn ol-btn-primary min-w-[220px]">
+                  <Icon name="whatsapp" className="h-[18px] w-[18px]" />
                   Start on WhatsApp
-                </ActionLink>
-                <ActionLink href={siteConfig.social.instagram} variant="secondary" className="h-12 min-w-[210px] rounded-full border-white/30 bg-white/92 px-6 text-[14px] font-bold !text-[#c72570] shadow-[0_16px_32px_-22px_rgba(0,0,0,0.45)] hover:!bg-white">
+                </a>
+                <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" className="ol-btn ol-btn-outline min-w-[220px]">
                   <Image src="/integration-logos/instagram.png" alt="" width={22} height={22} className="h-5 w-5 object-contain" />
                   Follow us on Instagram
-                </ActionLink>
+                </a>
               </div>
             </div>
           </div>

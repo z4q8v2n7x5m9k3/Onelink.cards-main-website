@@ -1,0 +1,16 @@
+export const planCompareRows = [
+  ["Premium Custom OneLink", "✓", "✓", "✓"],
+  ["Gallery, Menu, Services & Products", "✓", "✓", "✓"],
+  ["Call, WhatsApp, Location, Reviews & Payments", "✓", "✓", "✓"],
+  ["Digital QR Code", "✓", "✓", "✓"],
+  ["Content Management", "3 Managed Updates / Month", "Self-Manage via Admin", "Self-Manage via Admin"],
+  ["Bookings, Orders & Enquiries", "—", "Manual / WhatsApp Based", "Automated"],
+  ["Customer Lead Capture", "—", "✓", "✓"],
+  ["Live Availability & Slot Management", "—", "—", "✓"],
+  ["Auto Confirmations & Reminders", "—", "—", "✓"],
+  ["Customer Database & Advanced Analytics", "—", "—", "✓"],
+  ["100 Personalized QR Visiting Cards", "—", "✓", "✓"],
+  ["QR Sticker Design Pack", "—", "✓", "✓"],
+  ["QuickBill", "Available separately", "Available separately", "Included"],
+  ["Setup, Onboarding & Testing", "✓", "✓", "✓"],
+] as const;

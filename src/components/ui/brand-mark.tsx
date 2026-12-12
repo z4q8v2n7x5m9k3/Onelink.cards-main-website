@@ -86,6 +86,7 @@ export function Wordmark({
       width={10895}
       height={2720}
       priority={priority}
+      sizes="(max-width: 640px) 200px, 280px"
       className={cn("h-9 w-auto object-contain", className)}
     />
   );

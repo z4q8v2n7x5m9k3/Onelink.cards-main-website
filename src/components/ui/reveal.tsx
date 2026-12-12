@@ -30,16 +30,18 @@ export function Reveal({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount, margin });
   const show = alwaysShow || (splashComplete && inView);
+  // Keep sideways motion subtle so sections glide in rather than jump.
+  const dx = x * 0.35;
 
   return (
     <motion.div
       ref={ref}
       className={cn("relative z-10", className)}
-      initial={{ opacity: 0, x, y, scale: 0.995, filter: "blur(4px)" }}
+      initial={{ opacity: 0, x: dx, y: y + 6, scale: 0.985, filter: "blur(8px)" }}
       animate={show
         ? { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }
-        : { opacity: 0, x, y, scale: 0.995, filter: "blur(4px)" }}
-      transition={{ duration: 0.68, delay, ease: [0.22, 1, 0.36, 1] }}
+        : { opacity: 0, x: dx, y: y + 6, scale: 0.985, filter: "blur(8px)" }}
+      transition={{ duration: 0.95, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
@@ -64,7 +66,7 @@ export function HeroEntrance({ children, className, delay = 0, x = 0, y = 14 }: 
       animate={splashComplete
         ? { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }
         : { opacity: 0, x, y, scale: 0.992, filter: "blur(5px)" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>

@@ -4,57 +4,32 @@ import type { PortfolioItem } from "@/content/portfolio";
 
 export function PortfolioCard({ item }: { item: PortfolioItem }) {
   return (
-    <article className="group h-full">
-      <a href={item.href} target="_blank" rel="noreferrer" className="block">
-        <div className="relative isolate">
-          <div className="pointer-events-none absolute inset-x-3 -bottom-3 top-3 -z-10 rounded-[24px] bg-[linear-gradient(135deg,#dff4ff_0%,#eef8fd_58%,#d9effb_100%)] shadow-[0_22px_50px_-32px_rgba(0,126,191,0.34)] transition duration-300 group-hover:translate-y-1 sm:rounded-[28px]" />
-          <div className="overflow-hidden rounded-[24px] border border-slate-900/[0.07] bg-white p-1.5 shadow-[0_18px_48px_-34px_rgba(15,23,42,0.3)] transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_28px_66px_-36px_rgba(15,23,42,0.38)] sm:rounded-[28px]">
-          <Image
-            src={item.image}
-            alt={`${item.title} OneLink portfolio preview`}
-            quality={92}
-            sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-            className="h-auto w-full rounded-[20px] object-contain transition duration-500 ease-out group-hover:scale-[1.02] sm:rounded-[23px]"
-          />
-          </div>
-        </div>
-      </a>
-
-      <div className="relative pt-4">
-        <p className="inline-flex items-center gap-1.5 rounded-full border border-[#cfe6f7] bg-[#f3faff] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.09em] text-[#0876bb]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#19a8ee]" />
+    <article className="group flex h-full flex-col rounded-[26px] border border-[#e2ecf6] bg-white p-2.5 shadow-[0_22px_50px_-38px_rgba(8,40,110,0.5)] transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#cfe0f2] hover:shadow-[0_34px_70px_-40px_rgba(20,70,200,0.45)]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[19px] bg-[linear-gradient(160deg,#eef5ff,#dce9fb)]">
+        <Image
+          src={item.image}
+          alt={`${item.title} OneLink portfolio preview`}
+          quality={88}
+          fill
+          sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 92vw"
+          className="object-cover object-[50%_20%] transition duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+        />
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 py-1 pl-1 pr-3 text-[11.5px] font-semibold text-[#0b2a55] shadow-[0_6px_16px_-10px_rgba(8,40,110,0.6)]">
+          <span className="relative h-6 w-6 overflow-hidden rounded-full ring-1 ring-black/5">
+            <Image src={item.image} alt="" fill sizes="24px" className="object-cover object-top" aria-hidden />
+          </span>
           {item.label ?? item.category}
-        </p>
-        <h3 className="font-display type-card-title mt-1.5 text-[var(--foreground)]">
-          {item.title}
-        </h3>
-        <p className="mt-2 max-w-[42ch] text-[14px] font-normal leading-[1.6] text-[#64748b]">{item.description}</p>
-        <div className="mt-4 grid grid-cols-2 gap-2.5">
-          <a
-            href={item.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[13px] bg-[linear-gradient(135deg,#00A9FF_0%,#0077FF_100%)] px-4 text-[13px] font-bold text-white shadow-[0_16px_34px_-20px_rgba(0,135,225,0.66)] transition hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_20px_40px_-20px_rgba(0,135,225,0.76)]"
-          >
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+        <h3 className="font-display text-[20px] font-semibold tracking-[-0.03em] text-[#0b1b2e]">{item.title}</h3>
+        <p className="mt-1.5 line-clamp-2 text-[14px] font-medium leading-[1.6] text-[#5d6f82]">{item.description}</p>
+        <div className="mt-auto flex items-center gap-2 pt-5">
+          <a href={item.href} target="_blank" rel="noreferrer" className="ol-btn ol-btn-primary !h-11 flex-1 !px-4 !text-[13.5px]">
             View Live
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3.5 8h9" />
-              <path d="M8.5 3l4.5 5-4.5 5" />
-            </svg>
+            <svg className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 11l6-6" /><path d="M6 5h5v5" /></svg>
           </a>
-          <Link
-            href="/#contact"
-            className="inline-flex min-h-11 items-center justify-center rounded-[13px] border border-[#00A9FF]/32 bg-[linear-gradient(135deg,#ffffff_20%,#eaf8ff_100%)] px-4 text-[13px] font-bold text-[#0077b9] shadow-[0_14px_30px_-22px_rgba(0,169,255,0.38)] transition hover:-translate-y-0.5 hover:border-[#00A9FF]/65 hover:bg-[#edf9ff]"
-          >
+          <Link href="/#contact" className="ol-btn ol-btn-outline !h-11 flex-1 !px-4 !text-[13.5px]">
             Get This Style
           </Link>
         </div>
