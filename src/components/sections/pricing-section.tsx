@@ -150,7 +150,7 @@ export function PricingSection({
       id="pricing"
       className={cn(
         "relative scroll-mt-28 overflow-hidden bg-transparent px-5 sm:px-6 lg:px-8",
-        dedicatedPage ? "pb-12 pt-3 sm:pb-16 sm:pt-4" : "py-14 sm:py-16 lg:py-20",
+        dedicatedPage ? "pb-12 pt-3 sm:pb-16 sm:pt-4" : "pb-10 pt-14 sm:pb-12 sm:pt-16 lg:pb-12 lg:pt-20",
       )}
     >
       <div className={cn("pointer-events-none absolute -left-24 top-[26%] h-72 w-72 rounded-full blur-3xl transition-colors duration-500", "bg-[#00A9FF]/[0.055]")} aria-hidden />

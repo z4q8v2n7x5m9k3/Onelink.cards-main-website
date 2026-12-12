@@ -39,7 +39,7 @@ export function DemoShowcaseSection() {
                 <Link
                   key={category.id}
                   href={`/portfolio?category=${category.id}`}
-                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#d3e4f3] bg-white py-1 pl-1 pr-4 text-[13px] font-semibold text-[#17344f] transition duration-300 hover:-translate-y-0.5 hover:border-[#1E78FF] hover:text-[#1E78FF]"
+                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#d3e4f3] bg-white py-1 pl-1 pr-4 text-[13px] font-semibold text-[#17344f] transition duration-300 hover:border-[#0b1b2e] hover:text-[#0b1b2e]"
                 >
                   {previewImage(category.previewId) ? (
                     <span className="relative h-8 w-8 overflow-hidden rounded-full ring-1 ring-black/5">
@@ -63,9 +63,9 @@ export function DemoShowcaseSection() {
 
         <Reveal delay={0.12} y={10}>
           <div className="mt-8 flex items-center justify-start sm:mt-10">
-            <Link href="/portfolio" className="group ol-btn ol-btn-outline">
+            <Link href="/portfolio" className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#0b1b2e] pl-5 pr-1.5 text-[14px] font-semibold tracking-[-0.01em] text-white transition duration-300 hover:bg-[#13294a]">
               View all {portfolioItems.length} projects
-              <span className="ol-btn-ic end !h-9 !w-9"><Icon name="chevron-right" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" /></span>
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10"><Icon name="chevron-right" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" /></span>
             </Link>
           </div>
         </Reveal>

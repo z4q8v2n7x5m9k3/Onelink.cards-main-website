@@ -28,7 +28,7 @@ export function AfterBookingSection() {
   const whatsappHref = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent("Hello OneLink, I want to get started with my OneLink.")}`;
 
   return (
-    <section id="how-it-works" className="section-shell relative scroll-mt-28 px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <section id="how-it-works" className="section-shell relative scroll-mt-28 px-4 pb-14 pt-4 sm:px-6 sm:pb-16 sm:pt-6 lg:px-8 lg:pb-20 lg:pt-8">
       <div className="ol-surface-dark mx-auto max-w-7xl overflow-hidden rounded-[28px] px-5 py-12 shadow-[0_40px_90px_-50px_rgba(10,40,130,0.8)] sm:rounded-[32px] sm:px-10 sm:py-16 lg:px-14 lg:py-20">
         
         <div className="relative mx-auto max-w-6xl">
@@ -131,13 +131,12 @@ function LaunchIllustration() {
       <div className="rounded-[16px] border border-white/10 bg-[#0c1e52]/90 p-3 backdrop-blur">
         <div className="flex items-center gap-2 rounded-[10px] bg-white/[0.06] px-3 py-2">
           <span className="h-2 w-2 rounded-full bg-[#3ee07d] shadow-[0_0_10px_#3ee07d]" />
-          <span className="truncate text-[12px] font-semibold text-white/85">yourbrand.onelink.cards</span>
+          <span className="truncate text-[12px] font-semibold text-white/85">getonelink.in</span>
         </div>
         <div className="mt-3 flex items-center gap-3">
-          <div className="grid h-[72px] w-[72px] shrink-0 grid-cols-5 gap-[3px] rounded-[10px] bg-white p-2 transition-transform duration-500 group-hover:rotate-[-4deg]">
-            {Array.from({ length: 25 }).map((_, i) => (
-              <span key={i} className={[0, 1, 3, 4, 5, 9, 12, 15, 19, 20, 21, 23, 24, 7, 17].includes(i) ? "rounded-[1px] bg-[#07111f]" : "rounded-[1px] bg-transparent"} />
-            ))}
+          <div className="h-[76px] w-[76px] shrink-0 rounded-[10px] bg-white p-1.5 transition-transform duration-500 group-hover:rotate-[-4deg]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/onelink-qr.svg" alt="" className="h-full w-full" />
           </div>
           <div className="space-y-1.5">
             <span className="flex items-center gap-1.5 rounded-full bg-[#25D366]/15 px-2.5 py-1 text-[11px] font-bold text-[#5ef09a]">

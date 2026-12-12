@@ -4,8 +4,8 @@ import type { PortfolioItem } from "@/content/portfolio";
 
 export function PortfolioCard({ item }: { item: PortfolioItem }) {
   return (
-    <article className="group flex h-full flex-col rounded-[26px] border border-[#e2ecf6] bg-white p-2.5 shadow-[0_22px_50px_-38px_rgba(8,40,110,0.5)] transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#cfe0f2] hover:shadow-[0_34px_70px_-40px_rgba(20,70,200,0.45)]">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[19px] bg-[linear-gradient(160deg,#eef5ff,#dce9fb)]">
+    <article className="group flex h-full flex-col rounded-[24px] border border-[#e6edf5] bg-white p-2 shadow-[0_1px_2px_rgba(11,27,46,0.04),0_24px_48px_-40px_rgba(11,27,46,0.45)] transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#d8e3ee] hover:shadow-[0_1px_2px_rgba(11,27,46,0.04),0_36px_70px_-44px_rgba(11,27,46,0.5)]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#eef3f9]">
         <Image
           src={item.image}
           alt={`${item.title} OneLink portfolio preview`}
@@ -14,10 +14,7 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
           sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 92vw"
           className="object-cover object-[50%_20%] transition duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
         />
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 py-1 pl-1 pr-3 text-[11.5px] font-semibold text-[#0b2a55] shadow-[0_6px_16px_-10px_rgba(8,40,110,0.6)]">
-          <span className="relative h-6 w-6 overflow-hidden rounded-full ring-1 ring-black/5">
-            <Image src={item.image} alt="" fill sizes="24px" className="object-cover object-top" aria-hidden />
-          </span>
+        <span className="absolute left-3.5 top-3.5 rounded-full bg-white/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0b1b2e] backdrop-blur-md">
           {item.label ?? item.category}
         </span>
       </div>
