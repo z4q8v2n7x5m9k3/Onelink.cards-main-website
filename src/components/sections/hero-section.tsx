@@ -41,7 +41,7 @@ export function HeroSection() {
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <PixelField cols={24} rows={14} density={0.18} className="ol-pixels-light ol-pixels-hero !left-auto w-full gap-[5px] sm:w-[60%] [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,black_20%,transparent_72%)]" />
       </div>
-      <div className="pointer-events-none absolute inset-x-0 top-0 -bottom-20 -z-20 overflow-hidden opacity-40 [mask-image:linear-gradient(to_bottom,black_0%,black_70%,rgba(0,0,0,0.5)_88%,transparent_100%)] sm:-bottom-24 sm:opacity-60" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-x-0 top-0 -bottom-20 -z-20 overflow-hidden opacity-[0.14] [mask-image:linear-gradient(to_bottom,black_0%,black_70%,rgba(0,0,0,0.5)_88%,transparent_100%)] sm:-bottom-24 sm:opacity-[0.2]" aria-hidden="true">
         <LineWaves
           speed={0.26}
           innerLineCount={20}

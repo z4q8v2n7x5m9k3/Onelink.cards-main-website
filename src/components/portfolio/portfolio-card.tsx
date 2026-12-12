@@ -23,14 +23,21 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
         <h3 className="font-display text-[20px] font-semibold tracking-[-0.03em] text-[#0b1b2e]">{item.title}</h3>
-        <p className="mt-1.5 line-clamp-2 text-[14px] font-medium leading-[1.6] text-[#5d6f82]">{item.description}</p>
-        <div className="mt-auto flex items-center gap-2 pt-5">
-          <a href={item.href} target="_blank" rel="noreferrer" className="ol-btn ol-btn-primary !h-11 flex-1 !px-4 !text-[13.5px]">
-            View Live
-            <svg className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 11l6-6" /><path d="M6 5h5v5" /></svg>
+        <p className="mt-1.5 mb-5 line-clamp-2 text-[14px] font-medium leading-[1.6] text-[#5d6f82]">{item.description}</p>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#edf2f7] pt-4">
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#0b1b2e] pl-4 pr-1.5 text-[13px] font-semibold tracking-[-0.01em] text-white transition duration-300 hover:bg-[#13294a]"
+          >
+            View live
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10 transition-transform duration-300 group-hover:rotate-45">
+              <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 11l6-6" /><path d="M6 5h5v5" /></svg>
+            </span>
           </a>
-          <Link href="/#contact" className="ol-btn ol-btn-outline !h-11 flex-1 !px-4 !text-[13.5px]">
-            Get This Style
+          <Link href="/#contact" className="text-[13px] font-semibold text-[#5d6f82] underline decoration-[#cbd6e2] underline-offset-[5px] transition hover:text-[#0b1b2e] hover:decoration-[#0b1b2e]">
+            Get this style
           </Link>
         </div>
       </div>
